@@ -1354,6 +1354,22 @@ vows.describe('level 1 optimizations')
         'div{transition-duration:1515ms}',
         'div{transition-duration:1515ms}'
       ],
+      'fractional miliseconds to seconds': [
+        'div{transition-duration:10000.5ms}',
+        'div{transition-duration:10.0005s}'
+      ],
+      'negative fractional miliseconds to seconds': [
+        'div{transition-duration:-10000.5ms}',
+        'div{transition-duration:-10.0005s}'
+      ],
+      'fractional miliseconds to seconds when results in a too long value': [
+        'div{transition-duration:.01ms}',
+        'div{transition-duration:.01ms}'
+      ],
+      'negative fractional miliseconds to seconds when results in a too long value': [
+        'div{transition-duration:-.01ms}',
+        'div{transition-duration:-.01ms}'
+      ],
       'zero miliseconds to seconds': [
         'div{transition-duration:0ms}',
         'div{transition-duration:0s}'

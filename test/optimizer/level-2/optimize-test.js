@@ -131,6 +131,38 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('fractional RGB colors', {
+      'keeps fractional rgb in border and outline': [
+        '.btn{background-image:linear-gradient(white,rgb(242.25,242.25,242.25));color:rgb(59.5,59.5,59.5);text-shadow:1px 1px 0 rgb(242.25,242.25,242.25);border:1px solid rgb(244.8,244.8,244.8);outline:thick double rgb(244.8,244.8,244.8)}',
+        '.btn{background-image:linear-gradient(white,rgb(242.25,242.25,242.25));color:rgb(59.5,59.5,59.5);text-shadow:1px 1px 0 rgb(242.25,242.25,242.25);border:1px solid rgb(244.8,244.8,244.8);outline:rgb(244.8,244.8,244.8) double thick}'
+      ],
+      'keeps fractional rgba colors': [
+        '.block{border:2px dashed rgba(20.5,40.25,60.75,.5)}',
+        '.block{border:2px dashed rgba(20.5,40.25,60.75,.5)}'
+      ],
+      'keeps fractional rgb colors with spaces': [
+        '.block{border:1px solid rgb(20.5 40.25 60.75)}',
+        '.block{border:1px solid rgb(20.5 40.25 60.75)}'
+      ],
+      'keeps fractional rgba colors with spaces and fraction opacity': [
+        '.block{outline:2px solid rgba(20.5 40.25 60.75 / .5)}',
+        '.block{outline:rgba(20.5 40.25 60.75 / .5) solid 2px}'
+      ],
+      'keeps fractional rgba colors with spaces and percentage opacity': [
+        '.block{outline:2px solid rgba(20.5 40.25 60.75 / 50%)}',
+        '.block{outline:rgba(20.5 40.25 60.75 / 50%) solid 2px}'
+      ],
+      'keeps rgb channels with omitted leading zero': [
+        '.block{border-bottom:rgb(.25,12.25,200.8) double 3px}',
+        '.block{border-bottom:3px double rgb(.25,12.25,200.8)}'
+      ],
+      'keeps mixed integer and fractional rgb channels': [
+        '.block{border:2px solid rgb(16,40.25,80)}',
+        '.block{border:2px solid rgb(16,40.25,80)}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('limit rule merging', {
       'adjacent with as many rules as limit': [
         '.block--1{color:red}.block--2{color:red}.block--3{color:red}',

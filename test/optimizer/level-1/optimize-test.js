@@ -130,6 +130,42 @@ vows.describe('level 1 optimizations')
         '.block:nth-child(n + 2){color:red}',
         '.block:nth-child(n+2){color:red}'
       ],
+      'nth-child with selector': [
+        '.block:nth-child(-n + 3 of .noted){background:red}',
+        '.block:nth-child(-n + 3 of .noted){background:red}'
+      ],
+      'nth-child with even and odd selectors': [
+        '.li:nth-child(even of .noted){background:green}.li:nth-child(odd of .noted){background:red}',
+        '.li:nth-child(even of .noted){background:green}.li:nth-child(odd of .noted){background:red}'
+      ],
+      'nth-last-child with selector': [
+        'table > thead > tr > th:nth-last-child(1 of .field){border-right-width:var(--width)}',
+        'table>thead>tr>th:nth-last-child(1 of .field){border-right-width:var(--width)}'
+      ],
+      'nth-child with type selector': [
+        ':nth-child(1 of button){color:red}',
+        ':nth-child(1 of button){color:red}'
+      ],
+      'nth-last-child with selector list': [
+        '.group > span:nth-last-child(2 of .pick, .group .marked){color:red}',
+        '.group>span:nth-last-child(2 of .pick,.group .marked){color:red}'
+      ],
+      'multiple filtered nth pseudo classes': [
+        'li:nth-child(2 of .pick):nth-last-child(1 of .pick){color:red}',
+        'li:nth-child(2 of .pick):nth-last-child(1 of .pick){color:red}'
+      ],
+      'nth-child with selector and uppercase pseudo class': [
+        'li:NTH-CHILD(odd of .pick){color:red}',
+        'li:NTH-CHILD(odd of .pick){color:red}'
+      ],
+      'nth-child with selector and nested pseudo class': [
+        'div:nth-child(1 of .fnord){color:black}div:not(:nth-child(1 of .fnord)){color:red}',
+        'div:nth-child(1 of .fnord){color:#000}div:not(:nth-child(1 of .fnord)){color:red}'
+      ],
+      'nth-last-child arguments without selector': [
+        '.block:nth-last-child(n + 2){color:red}',
+        '.block:nth-last-child(n+2){color:red}'
+      ],
       'escaped joining character #1': [
         '.class\\~ div{color:red}',
         '.class\\~ div{color:red}'

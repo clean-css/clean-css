@@ -212,6 +212,21 @@ vows.describe('module tests').addBatch({
       assert.equal(minified.warnings[0], 'Empty property \'color\' at 1:2. Ignoring.');
     }
   },
+  'warnings on empty property block value': {
+    'topic': function () {
+      return new CleanCSS().minify('a{margin:0 {}}');
+    },
+    'should minify correctly': function (error, minified) {
+      assert.isEmpty(minified.styles);
+    },
+    'should raise no errors': function (error, minified) {
+      assert.isEmpty(minified.errors);
+    },
+    'should raise one warning': function (error, minified) {
+      assert.lengthOf(minified.warnings, 1);
+      assert.equal(minified.warnings[0], 'Invalid value token at 1:2. Ignoring.');
+    }
+  },
   'warnings on broken urls': {
     'topic': function () {
       return new CleanCSS().minify('a{background:url(image/}');

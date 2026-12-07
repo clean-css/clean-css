@@ -1194,6 +1194,22 @@ vows.describe('level 1 optimizations')
         '.block{width:clamp(0rem, 2.5vw, 2rem)}',
         '.block{width:clamp(0rem,2.5vw,2rem)}'
       ],
+      'zero percentage inside color-mix': [
+        '.block{background:color-mix(in srgb,red 0%,blue)}',
+        '.block{background:color-mix(in srgb,red 0%,#00f)}'
+      ],
+      'zero percentage inside color-mix in a gradient': [
+        '.block{background:linear-gradient(to right,color-mix(in srgb,var(--color,#0ff) 0%,transparent) 0%,color-mix(in srgb,var(--color,#0ff) 100%,transparent) 50%,color-mix(in srgb,var(--color,#0ff) 0%,transparent) 100%)}',
+        '.block{background:linear-gradient(to right,color-mix(in srgb,var(--color,#0ff) 0%,transparent) 0,color-mix(in srgb,var(--color,#0ff) 100%,transparent) 50%,color-mix(in srgb,var(--color,#0ff) 0%,transparent) 100%)}'
+      ],
+      'fractional zero percentage inside color-mix in a gradient': [
+        '.block{background:linear-gradient(color-mix(in srgb,red 0.0%,blue) 0%,blue 100%)}',
+        '.block{background:linear-gradient(color-mix(in srgb,red 0%,#00f) 0,#00f 100%)}'
+      ],
+      'zero percentage inside color-mix in a shadow': [
+        '.block{box-shadow:0px 0px 2px color-mix(in srgb,red 0%,blue)}',
+        '.block{box-shadow:0 0 2px color-mix(in srgb,red 0%,#00f)}'
+      ],
       'inside calc inside a gradient': [
         '.block{background:linear-gradient(red 0rem calc(50% - 0rem),#00f calc(50% + 0rem) 100%)}',
         '.block{background:linear-gradient(red 0 calc(50% - 0rem),#00f calc(50% + 0rem) 100%)}'

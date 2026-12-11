@@ -60,6 +60,14 @@ vows.describe('level 2 optimizer')
         '.block-1{transition:opacity .3s linear,height 0s ease .3s}.block-2{transition:opacity .3s linear,height 1s ease .3s}',
         '.block-1{transition:opacity .3s linear,height 0s .3s}.block-2{transition:opacity .3s linear,height 1s .3s}'
       ],
+      'preserves custom properties in transition shorthand': [
+        '.block{transition:--Foo 0.3s ease,opacity 1s linear}',
+        '.block{transition:--Foo .3s,opacity 1s linear}'
+      ],
+      'combines custom property transitions into shorthand': [
+        '.block{transition-property:--Foo,opacity;transition-delay:0s;transition-duration:0.3s,1s;transition-timing-function:ease,linear}',
+        '.block{transition:--Foo .3s,opacity 1s linear}'
+      ],
       'rolling multiplex component into shorthand #1': [
         '.block{transition-property:transform,margin-left;transition-delay:0ms;transition-duration:375ms;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}',
         '.block{transition:transform 375ms cubic-bezier(0.4,0,0.2,1),margin-left 375ms cubic-bezier(0.4,0,0.2,1)}'

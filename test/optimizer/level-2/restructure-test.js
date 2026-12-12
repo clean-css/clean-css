@@ -4,6 +4,14 @@ var optimizerContext = require('../../test-helper').optimizerContext;
 vows.describe('restructure')
   .addBatch(
     optimizerContext('level 2 on', {
+      'custom property without letters in its name': [
+        ':root{--_:red}body{color:var(--_)}',
+        ':root{--_:red}body{color:var(--_)}'
+      ],
+      'custom property with only digits in its name': [
+        ':root{--123:red}body{color:var(--123)}',
+        ':root{--123:red}body{color:var(--123)}'
+      ],
       'up until changed #1': [
         'a{color:#000}div{color:red}.one{display:block}.two{display:inline;color:red}',
         'a{color:#000}.two,div{color:red}.one{display:block}.two{display:inline}'

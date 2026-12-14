@@ -1218,6 +1218,14 @@ vows.describe('level 1 optimizations')
         'a{max-width:0%}',
         'a{max-width:0%}'
       ],
+      'preserves zero units in calc inside camel-case transform functions': [
+        'a{transform:translateX(calc((100% - 1.39vw)/ 4 + 0vw)) translateY(0px)}',
+        'a{transform:translateX(calc((100% - 1.39vw)/ 4 + 0vw)) translateY(0)}'
+      ],
+      'preserves zero units in uppercase calc': [
+        'a{transform:translatex(CALC(100% - 0px))}',
+        'a{transform:translatex(CALC(100% - 0px))}'
+      ],
       'zero inside min function': [
         '.block{width:min(0px, 30px)}',
         '.block{width:min(0px,30px)}'

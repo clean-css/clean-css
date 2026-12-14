@@ -100,6 +100,14 @@ vows.describe('remove unused at rules')
         '@keyframes test{0%{opacity:0}100%{opacity:1}}.block{animation-name:test}',
         '@keyframes test{0%{opacity:0}100%{opacity:1}}.block{animation-name:test}'
       ],
+      'custom property in animation-name': [
+        '@keyframes test{0%{opacity:0}100%{opacity:1}}@keyframes other{0%{opacity:1}100%{opacity:0}}.block{animation-name:var(--animation-name,test)}',
+        '@keyframes test{0%{opacity:0}100%{opacity:1}}@keyframes other{0%{opacity:1}100%{opacity:0}}.block{animation-name:var(--animation-name,test)}'
+      ],
+      'custom property in animation shorthand': [
+        '@keyframes test{0%{opacity:0}100%{opacity:1}}:root{--animation:1s test}.block{animation:var(--animation)}',
+        '@keyframes test{0%{opacity:0}100%{opacity:1}}:root{--animation:1s test}.block{animation:var(--animation)}'
+      ],
       'one used declaration in multi-value animation-name': [
         '@keyframes test{0%{opacity:0}100%{opacity:1}}.block{animation-name:custom,test}',
         '@keyframes test{0%{opacity:0}100%{opacity:1}}.block{animation-name:custom,test}'

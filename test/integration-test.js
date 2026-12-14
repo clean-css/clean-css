@@ -930,6 +930,14 @@ vows.describe('integration tests')
         'div{margin:1.000em 2.00em 3.100em 4.01em}',
         'div{margin:1em 2em 3.1em 4.01em}'
       ],
+      'strip fraction zeros after a leading zero in the fraction': [
+        'div{padding:0.0100rem}',
+        'div{padding:.01rem}'
+      ],
+      'strip fraction zeros after zeros inside the fraction': [
+        'div{margin:1.0100px 0.00100em 2.10010%}',
+        'div{margin:1.01px .001em 2.1001%}'
+      ],
       'leave pixels as is': [
         'div{transform:translateY(-418.505123px)}',
         'div{transform:translateY(-418.505123px)}'

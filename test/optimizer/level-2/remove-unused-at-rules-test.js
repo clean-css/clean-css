@@ -40,6 +40,18 @@ vows.describe('remove unused at rules')
         '@font-face{font-family:test}.block{font-family:test}',
         '@font-face{font-family:test}.block{font-family:test}'
       ],
+      'custom property in font-family': [
+        '@font-face{font-family:test}@font-face{font-family:other}:root{--serif-stack:test}.block{font-family:var(--serif-stack)}',
+        '@font-face{font-family:test}@font-face{font-family:other}:root{--serif-stack:test}.block{font-family:var(--serif-stack)}'
+      ],
+      'custom property in multi-valued font-family': [
+        '@font-face{font-family:test}.block{font-family:Arial,var(--serif-stack),sans-serif}',
+        '@font-face{font-family:test}.block{font-family:Arial,var(--serif-stack),sans-serif}'
+      ],
+      'custom property in font shorthand': [
+        '@font-face{font-family:test}:root{--body-font:16px test}.block{font:var(--body-font)}',
+        '@font-face{font-family:test}:root{--body-font:16px test}.block{font:var(--body-font)}'
+      ],
       'one used quoted declaration in font-family': [
         '@font-face{font-family:"test test"}.block{font-family:"test test"}',
         '@font-face{font-family:"test test"}.block{font-family:"test test"}'

@@ -68,6 +68,14 @@ vows.describe('level 2 optimizer')
         '.block{transition-property:--Foo,opacity;transition-delay:0s;transition-duration:0.3s,1s;transition-timing-function:ease,linear}',
         '.block{transition:--Foo .3s,opacity 1s linear}'
       ],
+      'keeps transition-property of an all-default transition': [
+        '.block{transition:all 0s ease 0s}',
+        '.block{transition:0s}'
+      ],
+      'keeps an all-default transition valid inside a list': [
+        '.block{transition:all 0s ease 0s,opacity 1s}',
+        '.block{transition:0s,opacity 1s}'
+      ],
       'rolling multiplex component into shorthand #1': [
         '.block{transition-property:transform,margin-left;transition-delay:0ms;transition-duration:375ms;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}',
         '.block{transition:transform 375ms cubic-bezier(0.4,0,0.2,1),margin-left 375ms cubic-bezier(0.4,0,0.2,1)}'

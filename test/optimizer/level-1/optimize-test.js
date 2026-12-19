@@ -466,6 +466,26 @@ vows.describe('level 1 optimizations')
         'a{color:#ff00ff}',
         'a{color:#f0f}'
       ],
+      'scrollbar thumb and track colors': [
+        'a{scrollbar-color:#AAAAAA #FFFFFF}',
+        'a{scrollbar-color:#aaa #fff}'
+      ],
+      'text decoration color': [
+        'a{text-decoration-color:#EEEEEE}',
+        'a{text-decoration-color:#eee}'
+      ],
+      'mixed case and alpha channels': [
+        'a{scrollbar-color:#aAbBcC #AABBCC88;text-decoration-color:#ABCD}',
+        'a{scrollbar-color:#abc #aabbcc88;text-decoration-color:#abcd}'
+      ],
+      'scrollbar colors with a custom property': [
+        'a{scrollbar-color:var(--Thumb, #ABCDEF) #ABCDEF}',
+        'a{scrollbar-color:var(--Thumb,#ABCDEF) #abcdef}'
+      ],
+      'preserves functional colors in text decorations': [
+        'a{text-decoration-color:hsl(300, 100%, 50%)}',
+        'a{text-decoration-color:hsl(300,100%,50%)}'
+      ],
       'hex to name': [
         'a{color:#f00}',
         'a{color:red}'
@@ -602,6 +622,10 @@ vows.describe('level 1 optimizations')
   )
   .addBatch(
     optimizerContext('colors - no optimizations', {
+      'scrollbar and text decoration colors': [
+        'a{scrollbar-color:#AAAAAA #FFFFFF;text-decoration-color:#EEEEEE}',
+        'a{scrollbar-color:#AAAAAA #FFFFFF;text-decoration-color:#EEEEEE}'
+      ],
       'long hex into short': [
         'a{color:#ff00ff}',
         'a{color:#ff00ff}'

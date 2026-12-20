@@ -1,0 +1,11 @@
+@layer reset, base, utilities;
+
+.test {
+    font-size: 15px;
+}
+
+@layer base {
+    .test {
+        font-weight: bold;
+    }
+}

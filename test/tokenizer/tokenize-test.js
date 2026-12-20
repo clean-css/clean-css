@@ -2819,6 +2819,41 @@ vows.describe(tokenize)
           ]
         ]
       ],
+      '@layer with many names': [
+        '@layer reset, base, utilities;a{color:red}',
+        [
+          [
+            'at-rule',
+            '@layer reset, base, utilities',
+            [[1, 0, undefined]]
+          ],
+          [
+            'rule',
+            [
+              [
+                'rule-scope',
+                'a',
+                [[1, 30, undefined]]
+              ]
+            ],
+            [
+              [
+                'property',
+                [
+                  'property-name',
+                  'color',
+                  [[1, 32, undefined]]
+                ],
+                [
+                  'property-value',
+                  'red',
+                  [[1, 38, undefined]]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
       'keyframes with quoted name': [
         '@keyframes "test"{0%{color:red}}',
         [

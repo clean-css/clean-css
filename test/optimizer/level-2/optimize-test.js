@@ -147,6 +147,38 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('modern color functions', {
+      'keeps rgb with slash opacity in border': [
+        '.block{border:1px solid rgb(0 0 0 / 50%)}',
+        '.block{border:1px solid rgb(0 0 0 / 50%)}'
+      ],
+      'keeps hsl with slash opacity in border': [
+        '.block{border:1px solid hsl(0 0% 0% / .5)}',
+        '.block{border:1px solid hsl(0 0% 0% / .5)}'
+      ],
+      'keeps oklch in border': [
+        '.block{border:1px solid oklch(70% .1 200)}',
+        '.block{border:1px solid oklch(70% .1 200)}'
+      ],
+      'keeps color-mix in border-top': [
+        '.block{border-top:1px solid color-mix(in srgb,red 50%,blue)}',
+        '.block{border-top:1px solid color-mix(in srgb,red 50%,#00f)}'
+      ],
+      'keeps light-dark in outline': [
+        '.block{outline:2px solid light-dark(#fff,#000)}',
+        '.block{outline:light-dark(#fff,#000) solid 2px}'
+      ],
+      'keeps lab in border when written first': [
+        '.block{border:lab(50% 40 59.5) 1px solid}',
+        '.block{border:1px solid lab(50% 40 59.5)}'
+      ],
+      'keeps the fallback before a modern color': [
+        '.block{border:1px solid red;border:1px solid oklch(70% .1 200)}',
+        '.block{border:1px solid red;border:1px solid oklch(70% .1 200)}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('fractional RGB colors', {
       'keeps fractional rgb in border and outline': [
         '.btn{background-image:linear-gradient(white,rgb(242.25,242.25,242.25));color:rgb(59.5,59.5,59.5);text-shadow:1px 1px 0 rgb(242.25,242.25,242.25);border:1px solid rgb(244.8,244.8,244.8);outline:thick double rgb(244.8,244.8,244.8)}',

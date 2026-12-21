@@ -1665,6 +1665,14 @@ vows.describe('level 1 optimizations')
       'stays as it is': [
           '.block{margin:010px}',
           '.block{margin:010px}'
+      ],
+      'keeps zero units': [
+        '.block{margin:0px 0em}',
+        '.block{margin:0px 0em}'
+      ],
+      'keeps zero units inside functions': [
+        '.block{transform:translate(0px,0%) rotate(0deg)}',
+        '.block{transform:translate(0px,0%) rotate(0deg)}'
       ]
     }, { level: { 1: { replaceZeroUnits: false } } })
   )

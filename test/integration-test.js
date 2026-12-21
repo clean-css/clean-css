@@ -25,6 +25,18 @@ vows.describe('integration tests')
     })
   )
   .addBatch(
+    optimizerContext('@scope', {
+      'scoped rules and lower boundary': [
+        '@scope (.card) to (.footer) { :scope { color: red; } p { color: red; } }',
+        '@scope (.card) to (.footer){:scope{color:red}p{color:red}}'
+      ],
+      'implicit scope root': [
+        '@scope { :scope { display: block; } }',
+        '@scope{:scope{display:block}}'
+      ]
+    })
+  )
+  .addBatch(
     optimizerContext('semicolons', {
       'multiple semicolons': [
         'a{color:#fff;;;width:0; ;}',

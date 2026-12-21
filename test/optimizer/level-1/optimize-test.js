@@ -1693,10 +1693,22 @@ vows.describe('level 1 optimizations')
     }, { level: { 1: { tidyBlockScopes: false } } })
   )
   .addBatch(
+    optimizerContext('media query whitespace', {
+      'removes the space before a condition': [
+        '@media (width>1px){a{color:red}}',
+        '@media(width>1px){a{color:red}}'
+      ],
+      'keeps spaces around media types and logical operators': [
+        '@media screen and (color), not (hover){a{color:red}}',
+        '@media screen and (color),not (hover){a{color:red}}'
+      ]
+    }, { level: 1 })
+  )
+  .addBatch(
     optimizerContext('tidy block space after closing brace', {
       'removes space in @media': [
         '@media (min-width:50px) and print{.block{color:red}}',
-        '@media (min-width:50px)and print{.block{color:red}}'
+        '@media(min-width:50px)and print{.block{color:red}}'
       ],
       'keeps space in @supports': [
         '@supports (filter:blur(1px)) or (-webkit-filter:blur(1px)){.block{color:red}}',

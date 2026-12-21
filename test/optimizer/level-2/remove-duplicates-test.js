@@ -38,7 +38,7 @@ vows.describe('remove duplicates')
       ],
       'with two media scopes': [
         '@media (min-width:75px){a{color:red}}@media screen{a{color:red}p{width:75px}a{color:red}}',
-        '@media (min-width:75px){a{color:red}}@media screen{p{width:75px}a{color:red}}'
+        '@media(min-width:75px){a{color:red}}@media screen{p{width:75px}a{color:red}}'
       ]
     }, { level: 2 })
   )

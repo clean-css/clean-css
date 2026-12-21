@@ -274,7 +274,7 @@ vows.describe('level 2 optimizer')
       ],
       'body': [
         '@media (min-width:980px){\na\n{color:red}}',
-        '@media (min-width:980px){a{color:red}}'
+        '@media(min-width:980px){a{color:red}}'
       ],
       'multiple': [
         '@media screen, print, (min-width:980px){a{color:red}}',
@@ -286,7 +286,7 @@ vows.describe('level 2 optimizer')
       ],
       'nested twice': [
         '@media screen { @media print { @media (min-width:980px) { a{color:red} } } }',
-        '@media screen{@media print{@media (min-width:980px){a{color:red}}}}'
+        '@media screen{@media print{@media(min-width:980px){a{color:red}}}}'
       ]
     }, { level: 2 })
   )

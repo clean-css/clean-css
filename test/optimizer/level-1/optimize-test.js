@@ -1669,6 +1669,14 @@ vows.describe('level 1 optimizations')
     }, { level: { 1: { replaceZeroUnits: false } } })
   )
   .addBatch(
+    optimizerContext('@layer statements', {
+      'spaces around commas': [
+        '@layer theme , layout,   utilities;',
+        '@layer theme,layout,utilities;'
+      ]
+    })
+  )
+  .addBatch(
     optimizerContext('tidy at-rules optimizations off', {
       'stays as it is': [
           '@charset   "utf-8";',

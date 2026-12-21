@@ -20,6 +20,26 @@ vows.describe('level 2 optimizer')
         'a{color:red;color:red}',
         'a{color:red}'
       ],
+      'preserves repeated scrollbar color pairs': [
+        'a{scrollbar-color:#aaa #fff;scrollbar-color:#aaa #fff}',
+        'a{scrollbar-color:#aaa #fff;scrollbar-color:#aaa #fff}'
+      ],
+      'scrollbar color fallback': [
+        'a{scrollbar-color:#aaa #fff;scrollbar-color:light-dark(red,#00f) #fff}',
+        'a{scrollbar-color:#aaa #fff;scrollbar-color:light-dark(red,#00f) #fff}'
+      ],
+      'a single scrollbar color cannot override a pair': [
+        'a{scrollbar-color:#aaa #aaa;scrollbar-color:#aaa}',
+        'a{scrollbar-color:#aaa #aaa;scrollbar-color:#aaa}'
+      ],
+      'a trailing comma cannot invalidate a scrollbar color fallback': [
+        'a{scrollbar-color:#aaa #aaa;scrollbar-color:#aaa,}',
+        'a{scrollbar-color:#aaa #aaa;scrollbar-color:#aaa,}'
+      ],
+      'extra values cannot override a text decoration color': [
+        'a{text-decoration-color:#aaa;text-decoration-color:#aaa #aaa}',
+        'a{text-decoration-color:#aaa;text-decoration-color:#aaa #aaa}'
+      ],
       'units': [
         '.one{width:1px;width:1rem;display:block}.two{color:red}.one{width:2px;width:1.1rem}',
         '.one{display:block;width:1.1rem}.two{color:red}'

@@ -179,6 +179,38 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('font family lists', {
+      'into font': [
+        '.block{font:12px serif;font-family:Arial,sans-serif}',
+        '.block{font:12px Arial,sans-serif}'
+      ],
+      'into font with line height': [
+        '.block{font:bold 12px/1.5 serif;font-family:Arial,"Foo Bar",sans-serif}',
+        '.block{font:bold 12px/1.5 Arial,"Foo Bar",sans-serif}'
+      ],
+      'into font with a family list': [
+        '.block{font:12px Verdana,serif;font-family:Arial,sans-serif}',
+        '.block{font:12px Arial,sans-serif}'
+      ],
+      'into important font': [
+        '.block{font:12px serif!important;font-family:Arial,sans-serif!important}',
+        '.block{font:12px Arial,sans-serif!important}'
+      ],
+      'with other font properties': [
+        '.block{font:12px serif;font-family:Arial,sans-serif;font-weight:700}',
+        '.block{font:700 12px Arial,sans-serif}'
+      ],
+      'with unquoted name with spaces': [
+        '.block{font:12px serif;font-family:Times New Roman,serif}',
+        '.block{font:12px serif;font-family:Times New Roman,serif}'
+      ],
+      'after a fallback': [
+        '.block{font:12px serif;font-family:-apple-system;font-family:Arial,sans-serif}',
+        '.block{font:12px serif;font-family:-apple-system;font-family:Arial,sans-serif}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('fractional RGB colors', {
       'keeps fractional rgb in border and outline': [
         '.btn{background-image:linear-gradient(white,rgb(242.25,242.25,242.25));color:rgb(59.5,59.5,59.5);text-shadow:1px 1px 0 rgb(242.25,242.25,242.25);border:1px solid rgb(244.8,244.8,244.8);outline:thick double rgb(244.8,244.8,244.8)}',

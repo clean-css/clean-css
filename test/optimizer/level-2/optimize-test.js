@@ -335,6 +335,18 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('longhands with inherit', {
+      'one side of border': [
+        '.a{border-top-width:inherit;border-top-style:solid;border-top-color:red}',
+        '.a{border-top:solid red;border-top-width:inherit}'
+      ],
+      'background position': [
+        '.a{background-image:url(one.png);background-position:inherit;background-size:cover;background-repeat:repeat;background-attachment:scroll;background-origin:padding-box;background-clip:border-box;background-color:red}',
+        '.a{background:url(one.png) 0 0/cover red;background-position:inherit}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('variables', {
       'skip processing properties with variable values - border - 1st value': [
         '.one{border:var(--color) solid 1px}',

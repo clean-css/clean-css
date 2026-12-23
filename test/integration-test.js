@@ -2410,6 +2410,30 @@ vows.describe('integration tests')
       'should merge list-style with list-style-type': [
         'li{list-style-type:disc;list-style:inside}',
         'li{list-style:inside}'
+      ],
+      'should keep a string in list-style': [
+        'li{list-style:"- " inside}',
+        'li{list-style:"- " inside}'
+      ],
+      'should keep an only string in list-style': [
+        'li{list-style:"- "}',
+        'li{list-style:"- "}'
+      ],
+      'should merge a string in list-style with list-style-position': [
+        'li{list-style:"- ";list-style-position:inside}',
+        'li{list-style:"- " inside}'
+      ],
+      'should keep symbols() in list-style': [
+        'li{list-style:symbols(cyclic "*" "+") inside}',
+        'li{list-style:symbols(cyclic "*" "+") inside}'
+      ],
+      'should keep a gradient in list-style': [
+        'li{list-style:square linear-gradient(red,#00f) inside}',
+        'li{list-style:square inside linear-gradient(red,#00f)}'
+      ],
+      'should keep list-style-type after none in list-style': [
+        'li{list-style:none square}',
+        'li{list-style:square}'
       ]
     }, { level: 2 })
   )

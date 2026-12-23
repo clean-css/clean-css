@@ -60,6 +60,38 @@ vows.describe('level 2 optimizer')
         '.block-1{transition:opacity .3s linear,height 0s ease .3s}.block-2{transition:opacity .3s linear,height 1s ease .3s}',
         '.block-1{transition:opacity .3s linear,height 0s .3s}.block-2{transition:opacity .3s linear,height 1s .3s}'
       ],
+      'removes an overridden variable': [
+        ':root{--a:brown;--a:blue}',
+        ':root{--a:blue}'
+      ],
+      'removes an overridden variable between other properties': [
+        '.block{--a:1;color:red;--a:2;--b:3}',
+        '.block{color:red;--a:2;--b:3}'
+      ],
+      'removes a variable overridden by an important one': [
+        '.block{--a:1;--a:2!important}',
+        '.block{--a:2!important}'
+      ],
+      'keeps an important variable before a normal one': [
+        '.block{--a:1!important;--a:2;--a:3}',
+        '.block{--a:1!important;--a:3}'
+      ],
+      'keeps variables which differ in letter case': [
+        '.block{--A:1;--a:2}',
+        '.block{--A:1;--a:2}'
+      ],
+      'keeps same variables in different rules': [
+        '.one{--a:1}.two{--a:2}',
+        '.one{--a:1}.two{--a:2}'
+      ],
+      'keeps variables with block values': [
+        '.block{--a:{color:red};--a:1}',
+        '.block{--a:{color:red};--a:1}'
+      ],
+      'removes an overridden variable when merging rules': [
+        '.block{--a:1}.block{--a:2}',
+        '.block{--a:2}'
+      ],
       'preserves custom properties in transition shorthand': [
         '.block{transition:--Foo 0.3s ease,opacity 1s linear}',
         '.block{transition:--Foo .3s,opacity 1s linear}'

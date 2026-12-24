@@ -1362,8 +1362,20 @@ vows.describe(breakUp)
             ]
           ]);
         },
-        'has 0 components': function (components) {
-          assert.lengthOf(components, 0);
+        'has 7 components': function (components) {
+          assert.lengthOf(components, 7);
+        },
+        'has font-size': function (components) {
+          assert.equal(components[4].name, 'font-size');
+          assert.deepEqual(components[4].value, [['property-value', 'calc(27px / 2)', [[0, 13, undefined]]]]);
+        },
+        'has line-height': function (components) {
+          assert.equal(components[5].name, 'line-height');
+          assert.deepEqual(components[5].value, [['property-value', 'calc(31px / 2)']]);
+        },
+        'has font-family': function (components) {
+          assert.equal(components[6].name, 'font-family');
+          assert.deepEqual(components[6].value, [['property-value', 'sans-serif']]);
         }
       },
       'missing font size value': {

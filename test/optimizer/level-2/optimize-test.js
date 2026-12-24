@@ -319,6 +319,30 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('math functions in font', {
+      'keeps calc as font size': [
+        '.block{font:calc(1rem + 1vw) Arial,sans-serif}',
+        '.block{font:calc(1rem + 1vw) Arial,sans-serif}'
+      ],
+      'keeps clamp as font size before line height': [
+        '.block{font:bold clamp(1rem,2vw,3rem)/1.5 Arial}',
+        '.block{font:bold clamp(1rem,2vw,3rem)/1.5 Arial}'
+      ],
+      'keeps nested functions as font size': [
+        '.block{font:max(1rem,calc(1vw + 2px)) Arial}',
+        '.block{font:max(1rem,calc(1vw + 2px)) Arial}'
+      ],
+      'keeps calc as line height': [
+        '.block{font:16px/calc(1em + 2px) Arial}',
+        '.block{font:16px/calc(1em + 2px) Arial}'
+      ],
+      'keeps the fallback before a function': [
+        '.block{font:16px Arial;font:clamp(1rem,2vw,3rem) Arial}',
+        '.block{font:16px Arial;font:clamp(1rem,2vw,3rem) Arial}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('unit merging', {
       'font-size': [
         'div{font-size:1rem;font-size:16px}',

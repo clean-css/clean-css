@@ -458,6 +458,18 @@ vows.describe('level 1 optimizations')
         'a{color:hsl(240,100%,50%)}',
         'a{color:#00f}'
       ],
+      'hsl to hex rounds each channel': [
+        'a{color:hsl(120,100%,25%)}',
+        'a{color:green}'
+      ],
+      'hsl to hex rounds halves up': [
+        'a{color:hsl(30,20%,25%)}',
+        'a{color:#4d4033}'
+      ],
+      'hsl to hex rounds halves up despite floating point noise': [
+        'a{color:hsl(0,50%,20%)}',
+        'a{color:#4d1a1a}'
+      ],
       'hsla not to hex': [
         'a{color:hsla(240,100%,50%,.5)}',
         'a{color:hsla(240,100%,50%,.5)}'

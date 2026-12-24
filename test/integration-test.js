@@ -2011,6 +2011,26 @@ vows.describe('integration tests')
         '@import \'test/fixtures/partials/one.css\' screen and (orientation:landscape);',
         '@media screen and (orientation:landscape){.one{color:red}}'
       ],
+      'of a real file with a layer': [
+        '@import url(test/fixtures/partials/one.css) layer(base);',
+        '@layer base{.one{color:red}}'
+      ],
+      'of a real file with an anonymous layer': [
+        '@import url(test/fixtures/partials/one.css) layer;',
+        '@layer{.one{color:red}}'
+      ],
+      'of a real file with a supports declaration': [
+        '@import url(test/fixtures/partials/one.css) supports(display: grid);',
+        '@supports (display:grid){.one{color:red}}'
+      ],
+      'of a real file with a supports condition': [
+        '@import url(test/fixtures/partials/one.css) supports(not (display: grid));',
+        '@supports not (display:grid){.one{color:red}}'
+      ],
+      'of a real file with a layer, supports, and media': [
+        '@import url(test/fixtures/partials/one.css) layer(base) supports(display: grid) screen and (min-width: 1px);',
+        '@media screen and (min-width:1px){@supports (display:grid){@layer base{.one{color:red}}}}'
+      ],
       'of a real file with a missing trailing semicolon': [
         '@import url(test/fixtures/partials/one.css)',
         ''

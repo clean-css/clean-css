@@ -1502,6 +1502,10 @@ vows.describe('integration tests')
   )
   .addBatch(
     optimizerContext('urls rewriting - rebaseTo', {
+      'nested rule': [
+        'a{&:hover{background:url(test/fixtures/partials/extra/down.gif)}}',
+        'a{&:hover{background:url(partials/extra/down.gif)}}'
+      ],
       'no @import': [
         'a{background:url(test/fixtures/partials/extra/down.gif) 0 0 no-repeat}',
         'a{background:url(partials/extra/down.gif) 0 0 no-repeat}'
@@ -2291,11 +2295,71 @@ vows.describe('integration tests')
         'a{color:red}}}}p{width:auto}',
         'a{color:red}'
       ],
-      'SASS content': [
-        '.one{color:red;&:hover{color:#000}}',
-        '.one{color:red}'
+      'missing semicolon before a nested rule': [
+        '.one{color:red .two{color:#000}}.three{color:red}',
+        '.three{color:red}'
       ]
     })
+  )
+  .addBatch(
+    optimizerContext('nested rules', {
+      'with nesting selector': [
+        '.one{color:red;&:hover{color:#000}}',
+        '.one{color:red;&:hover{color:#000}}'
+      ],
+      'whitespace, values, and selectors': [
+        '.one {\n  color: red;\n\n  & .two:is(:hover, :focus),\n  > .three {\n    margin: 0px;\n    color: #ff0000;\n  }\n}',
+        '.one{color:red;& .two:is(:hover,:focus),>.three{margin:0;color:red}}'
+      ],
+      'without nesting selector': [
+        '.one{.two{color:red}a:hover{color:red}+ .three{color:red}}',
+        '.one{.two{color:red}a:hover{color:red}+.three{color:red}}'
+      ],
+      'with nesting selector at the end': [
+        '.one{.dark &{color:red}}',
+        '.one{.dark &{color:red}}'
+      ],
+      'with escaped and quoted commas': [
+        '.one{.a\\,b\\,b{color:red}&[data-x="a,b"]{color:red}}',
+        '.one{.a\\,b\\,b{color:red}&[data-x="a,b"]{color:red}}'
+      ],
+      'followed by a property and another rule': [
+        '.one{&:hover{color:#000;}color:red}.two{color:#000}',
+        '.one{&:hover{color:#000}color:red}.two{color:#000}'
+      ],
+      'followed by a comment': [
+        '.one{&:hover{--color:red}/* comment */color:red}',
+        '.one{&:hover{--color:red}color:red}'
+      ],
+      'with an empty variable': [
+        '.one{&:hover{--color: }color:red}',
+        '.one{&:hover{--color: }color:red}'
+      ],
+      'many levels': [
+        '.one{&:hover{&:focus{color:red}& .two{color:#000}}margin:0}.three{color:red}',
+        '.one{&:hover{&:focus{color:red}& .two{color:#000}}margin:0}.three{color:red}'
+      ],
+      'at-rules': [
+        '.one{color:red;@media (min-width: 100px){color:#000;&:hover{color:red}}@supports (display: grid){display:grid}}.two{color:red}',
+        '.one{color:red;@media (min-width:100px){color:#000;&:hover{color:red}}@supports (display:grid){display:grid}}.two{color:red}'
+      ],
+      'inside @media': [
+        '@media print{.one{&:hover{color:red}}}.two{color:red}',
+        '@media print{.one{&:hover{color:red}}}.two{color:red}'
+      ],
+      'empty': [
+        '.one{color:red;&:hover{}}',
+        '.one{color:red}'
+      ]
+    }, { level: { 1: { all: true }, 2: { all: true } } })
+  )
+  .addBatch(
+    optimizerContext('formatting nested rules', {
+      'beautify': [
+        '.one{color:red;&:hover{color:#000}margin:0}',
+        '.one {' + lineBreak + '  color: red;' + lineBreak + '  &:hover {' + lineBreak + '    color: #000' + lineBreak + '  }' + lineBreak + '  margin: 0' + lineBreak + '}'
+      ]
+    }, { format: 'beautify' })
   )
   .addBatch(
     optimizerContext('duplicate selectors in a list', {

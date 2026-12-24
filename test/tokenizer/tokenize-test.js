@@ -4370,19 +4370,33 @@ vows.describe(tokenize)
                 ]
               ],
               [
-                'property',
+                'rule',
                 [
-                  'property-name',
-                  'a{color',
                   [
-                    [1, 15, undefined]
+                    'rule-scope',
+                    'a',
+                    [
+                      [1, 15, undefined]
+                    ]
                   ]
                 ],
                 [
-                  'property-value',
-                  'blue',
                   [
-                    [1, 23, undefined]
+                    'property',
+                    [
+                      'property-name',
+                      'color',
+                      [
+                        [1, 17, undefined]
+                      ]
+                    ],
+                    [
+                      'property-value',
+                      'blue',
+                      [
+                        [1, 23, undefined]
+                      ]
+                    ]
                   ]
                 ]
               ]

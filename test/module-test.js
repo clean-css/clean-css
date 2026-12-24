@@ -227,6 +227,14 @@ vows.describe('module tests').addBatch({
       assert.equal(minified.warnings[0], 'Invalid value token at 1:2. Ignoring.');
     }
   },
+  'warnings on an unclosed rule with a nested one': {
+    'topic': function () {
+      return new CleanCSS().minify('a{color:red;b{color:red}');
+    },
+    'should raise one warning': function (error, minified) {
+      assert.deepEqual(minified.warnings, ['Missing \'}\' at 1:24.']);
+    }
+  },
   'warnings on broken urls': {
     'topic': function () {
       return new CleanCSS().minify('a{background:url(image/}');

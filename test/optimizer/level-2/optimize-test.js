@@ -335,6 +335,62 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('CSS-wide keywords in shorthands', {
+      'initial shorthand then longhand': [
+        '.block{margin:initial;margin-bottom:-1px}',
+        '.block{margin:initial;margin-bottom:-1px}'
+      ],
+      'revert shorthand then longhand': [
+        '.block{margin:revert;margin-top:0}',
+        '.block{margin:revert;margin-top:0}'
+      ],
+      'revert-layer shorthand then longhand': [
+        '.block{padding:revert-layer;padding-top:0}',
+        '.block{padding:revert-layer;padding-top:0}'
+      ],
+      'shorthand then initial longhand': [
+        '.block{background:red;background-color:initial}',
+        '.block{background:red;background-color:initial}'
+      ],
+      'initial border then its component': [
+        '.block{border:initial;border-width:2px}',
+        '.block{border:initial;border-width:2px}'
+      ],
+      'inherited border then its component': [
+        '.block{border:inherit;border-color:red}',
+        '.block{border:inherit;border-color:red}'
+      ],
+      'border then unset component': [
+        '.block{border:1px solid red;border-color:unset}',
+        '.block{border:1px solid red;border-color:unset}'
+      ],
+      'all border components with one unset': [
+        '.block{border-width:1px;border-style:unset;border-color:red}',
+        '.block{border-width:1px;border-style:unset;border-color:red}'
+      ],
+      'font reset with revert': [
+        '.block{font:revert}',
+        '.block{font:revert}'
+      ],
+      'transition list then initial': [
+        '.block{transition:opacity 1s,color 2s;transition:initial}',
+        '.block{transition:opacity 1s,color 2s;transition:initial}'
+      ],
+      'border reset with revert-layer': [
+        '.block{border:revert-layer}',
+        '.block{border:revert-layer}'
+      ],
+      'outline reset with revert-layer': [
+        '.block{outline:revert-layer}',
+        '.block{outline:revert-layer}'
+      ],
+      'overriding a keyword with a full shorthand': [
+        '.block{border:initial;border:1px solid red}',
+        '.block{border:1px solid red}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('variables', {
       'skip processing properties with variable values - border - 1st value': [
         '.one{border:var(--color) solid 1px}',

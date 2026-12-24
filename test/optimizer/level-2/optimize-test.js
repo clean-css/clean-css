@@ -391,6 +391,54 @@ vows.describe('level 2 optimizer')
     }, { level: { 1: { removeEmpty: false }, 2: { removeEmpty: false } } })
   )
   .addBatch(
+    optimizerContext('logical properties', {
+      'keeps a shorthand after a logical property': [
+        '.block{margin:5px;margin-block:2rem;margin:0}',
+        '.block{margin-block:2rem;margin:0}'
+      ],
+      'keeps a shorthand after a logical property when merging rules': [
+        '.block{margin:5px}.block{margin-block:2rem;margin:0}',
+        '.block{margin-block:2rem;margin:0}'
+      ],
+      'keeps a longhand after a logical property': [
+        '.block{padding:16px 96px;padding-inline-end:10px;padding-right:100px}',
+        '.block{padding:16px 96px;padding-inline-end:10px;padding-right:100px}'
+      ],
+      'keeps a border component after a logical property': [
+        '.block{border:1px solid red;border-block-width:5px;border-width:3px}',
+        '.block{border:1px solid red;border-block-width:5px;border-width:3px}'
+      ],
+      'keeps a radius after a logical property': [
+        '.block{border-radius:1px;border-start-start-radius:5px;border-top-left-radius:3px}',
+        '.block{border-radius:1px;border-start-start-radius:5px;border-top-left-radius:3px}'
+      ],
+      'keeps a logical property in between longhands': [
+        '.block{margin-top:1px;margin-right:1px;margin-inline:5px;margin-bottom:1px;margin-left:1px}',
+        '.block{margin-top:1px;margin-right:1px;margin-inline:5px;margin-bottom:1px;margin-left:1px}'
+      ],
+      'merges longhands before a logical property': [
+        '.block{margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px;margin-inline:5px}',
+        '.block{margin:1px;margin-inline:5px}'
+      ],
+      'merges longhands after a logical property': [
+        '.block{margin-inline:5px;margin-top:1px;margin-right:1px;margin-bottom:1px;margin-left:1px}',
+        '.block{margin-inline:5px;margin:1px}'
+      ],
+      'merges over a logical property of another family': [
+        '.block{margin:5px;padding-inline:1px;margin-left:0}',
+        '.block{margin:5px 5px 5px 0;padding-inline:1px}'
+      ],
+      'merges over a logical property of another border component': [
+        '.block{border:1px solid red;border-inline-color:#000;border-width:3px}',
+        '.block{border:3px solid red;border-inline-color:#000}'
+      ],
+      'merges over a logical property of different importance': [
+        '.block{margin:5px;margin-inline:1px!important;margin-left:0}',
+        '.block{margin:5px 5px 5px 0;margin-inline:1px!important}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('skipping properties', {
       'merging': [
         '.block{background:url(test.png);background-repeat:repeat-y;font:16px serif;font-weight:700;margin:10px;margin-top:12px}',

@@ -179,6 +179,34 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('modern color functions in background', {
+      'keeps the color after an image': [
+        '.block{background:url(image.png) no-repeat rgb(0 0 0 / 50%)}',
+        '.block{background:url(image.png) no-repeat rgb(0 0 0 / 50%)}'
+      ],
+      'keeps the image after a color': [
+        '.block{background:rgb(0 0 0 / 50%) url(image.png) no-repeat}',
+        '.block{background:url(image.png) no-repeat rgb(0 0 0 / 50%)}'
+      ],
+      'keeps the color of the last layer': [
+        '.block{background:url(one.png),url(two.png) oklch(70% .1 200)}',
+        '.block{background:url(one.png),url(two.png) oklch(70% .1 200)}'
+      ],
+      'keeps a color on its own': [
+        '.block{background:color-mix(in srgb,red 50%,#000)}',
+        '.block{background:color-mix(in srgb,red 50%,#000)}'
+      ],
+      'keeps the fallback before a modern color': [
+        '.block{background:red;background:lab(50% 40 59.5)}',
+        '.block{background:red;background:lab(50% 40 59.5)}'
+      ],
+      'keeps the fallback before an image with a modern color': [
+        '.block{background:url(image.png) red;background:url(image.png) lab(50% 40 59.5)}',
+        '.block{background:url(image.png) red;background:url(image.png) lab(50% 40 59.5)}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('fractional RGB colors', {
       'keeps fractional rgb in border and outline': [
         '.btn{background-image:linear-gradient(white,rgb(242.25,242.25,242.25));color:rgb(59.5,59.5,59.5);text-shadow:1px 1px 0 rgb(242.25,242.25,242.25);border:1px solid rgb(244.8,244.8,244.8);outline:thick double rgb(244.8,244.8,244.8)}',

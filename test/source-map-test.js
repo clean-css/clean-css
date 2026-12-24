@@ -83,6 +83,24 @@ vows.describe('source-map')
         assert.equal(minified.styles, ':root{--color:var(--otherColor)}');
       }
     },
+    'nested rules': {
+      'topic': function () {
+        return new CleanCSS({ level: 2, sourceMap: true }).minify('a{\n  color:red;\n  &:hover{color:#000}\n}');
+      },
+      'gets right output': function (minified) {
+        assert.equal(minified.styles, 'a{color:red;&:hover{color:#000}}');
+      },
+      'has nested selector mapping': function (minified) {
+        assert.deepEqual(minified.sourceMap._mappings._array[3], {
+          generatedLine: 1,
+          generatedColumn: 12,
+          originalLine: 3,
+          originalColumn: 2,
+          source: '$stdin',
+          name: null
+        });
+      }
+    },
     'empty rules and comments': {
       'topic': function () {
         return new CleanCSS({ level: 2, sourceMap: true }).minify('p{/* comment */}');

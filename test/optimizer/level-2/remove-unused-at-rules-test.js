@@ -182,4 +182,20 @@ vows.describe('remove unused at rules')
       ]
     }, { level: { 2: { removeUnusedAtRules: true } } })
   )
+  .addBatch(
+    optimizerContext('used in nested rules', {
+      '@keyframes': [
+        '@keyframes test{to{opacity:1}}.block{&:hover{animation:test 1s}}',
+        '@keyframes test{to{opacity:1}}.block{&:hover{animation:test 1s}}'
+      ],
+      '@font-face in nested @media': [
+        '@font-face{font-family:test}.block{@media print{font-family:test}}',
+        '@font-face{font-family:test}.block{@media print{font-family:test}}'
+      ],
+      '@namespace': [
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{& svg|a{color:red}}',
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{& svg|a{color:red}}'
+      ]
+    }, { level: { 2: { removeUnusedAtRules: true } } })
+  )
   .export(module);

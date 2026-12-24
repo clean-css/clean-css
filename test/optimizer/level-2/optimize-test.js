@@ -410,4 +410,28 @@ vows.describe('level 2 optimizer')
       ]
     }, { level: { 2: { restructureRules: true, skipProperties: ['background', 'font'] } } })
   )
+  .addBatch(
+    optimizerContext('nested rules', {
+      'does not merge properties over a nested rule': [
+        '.a{color:red;&.b{color:#000}color:red}',
+        '.a{color:red;&.b{color:#000}color:red}'
+      ],
+      'does not merge rules over a rule with a nested one': [
+        '.a{color:red}.b{&.a{color:#000}}.a{color:red}',
+        '.a{color:red}.b{&.a{color:#000}}.a{color:red}'
+      ],
+      'does not merge @media over a rule with a nested one': [
+        '@media print{.a{color:red}}.b{&.a{color:#000}}@media print{.a{color:red}}',
+        '@media print{.a{color:red}}.b{&.a{color:#000}}@media print{.a{color:red}}'
+      ],
+      'does not merge rules over an at-rule with a nested one': [
+        '.a{color:red}@scope (.b){.a{color:#000}}.a{color:red}',
+        '.a{color:red}@scope (.b){.a{color:#000}}.a{color:red}'
+      ],
+      'merges rules on both sides of a rule with a nested one': [
+        '.a{color:red}.b{color:red}.c{&:hover{color:#000}}.d{color:red}.e{color:red}',
+        '.a,.b{color:red}.c{&:hover{color:#000}}.d,.e{color:red}'
+      ]
+    }, { level: 2 })
+  )
   .export(module);

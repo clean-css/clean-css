@@ -68,6 +68,26 @@ vows.describe('level 2 optimizer')
         '.block{transition-property:--Foo,opacity;transition-delay:0s;transition-duration:0.3s,1s;transition-timing-function:ease,linear}',
         '.block{transition:--Foo .3s,opacity 1s linear}'
       ],
+      'keeps linear() in transition': [
+        '.block{transition:transform .3s linear(0,.5 20%,1),opacity 1s}',
+        '.block{transition:transform .3s linear(0,.5 20%,1),opacity 1s}'
+      ],
+      'keeps linear() in animation': [
+        '.block{animation:1s linear(0,.5 20%,1) bounce}',
+        '.block{animation:1s linear(0,.5 20%,1) bounce}'
+      ],
+      'keeps a timing function with calc()': [
+        '.block{transition:opacity 1s cubic-bezier(calc(1/3),0,.2,1)}',
+        '.block{transition:opacity 1s cubic-bezier(calc(1/3),0,.2,1)}'
+      ],
+      'keeps a fallback before linear() in shorthand': [
+        '.block{transition:opacity 1s ease-out;transition:opacity 1s linear(0,.5 20%,1)}',
+        '.block{transition:opacity 1s ease-out;transition:opacity 1s linear(0,.5 20%,1)}'
+      ],
+      'keeps a fallback before linear() in longhand': [
+        '.block{transition-timing-function:ease-out;transition-timing-function:linear(0,.5 20%,1)}',
+        '.block{transition-timing-function:ease-out;transition-timing-function:linear(0,.5 20%,1)}'
+      ],
       'keeps transition-property of an all-default transition': [
         '.block{transition:all 0s ease 0s}',
         '.block{transition:0s}'

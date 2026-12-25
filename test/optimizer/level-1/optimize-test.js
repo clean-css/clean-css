@@ -361,6 +361,26 @@ vows.describe('level 1 optimizations')
     }, { level: 1 })
   )
   .addBatch(
+    optimizerContext('selectors - part names in ::part', {
+      'space is not removed': [
+        'calendar-month::part(button today){color:red}',
+        'calendar-month::part(button today){color:red}'
+      ],
+      'extra spaces are removed': [
+        'calendar-month::part(button   today   selected){color:red}',
+        'calendar-month::part(button today selected){color:red}'
+      ],
+      'space is not removed after a pseudo class with arguments': [
+        'calendar-month:nth-child( 3n )::part(button today):hover{color:red}',
+        'calendar-month:nth-child(3n)::part(button today):hover{color:red}'
+      ],
+      'space is removed in arguments of other pseudo classes': [
+        'calendar-month::part(button today):nth-child( 3n ){color:red}',
+        'calendar-month::part(button today):nth-child(3n){color:red}'
+      ]
+    }, { level: 1 })
+  )
+  .addBatch(
     optimizerContext('selectors - disabled empty removal', {
       'no body': [
         'a{}',

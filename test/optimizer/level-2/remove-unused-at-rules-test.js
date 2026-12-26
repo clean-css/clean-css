@@ -179,6 +179,38 @@ vows.describe('remove unused at rules')
       'one used declaration and one unused': [
         '@namespace svg url(http://www.w3.org/2000/svg);@namespace xlink url(http://www.w3.org/2000/xlink);svg|.block{color:red}',
         '@namespace svg url(http://www.w3.org/2000/svg);svg|.block{color:red}'
+      ],
+      'one unused declaration and a rule without namespaces': [
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{color:red}',
+        '.block{color:red}'
+      ],
+      'one unused declaration and a nested rule without namespaces': [
+        '@namespace svg url(http://www.w3.org/2000/svg);@media screen{.block{color:red}}',
+        '@media screen{.block{color:red}}'
+      ],
+      'one used declaration and a rule without namespaces': [
+        '@namespace svg url(http://www.w3.org/2000/svg);svg|.block{color:red}.block{color:#000}',
+        '@namespace svg url(http://www.w3.org/2000/svg);svg|.block{color:red}.block{color:#000}'
+      ],
+      'one used declaration in attr function': [
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{content:attr(svg|title)}',
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{content:attr(svg|title)}'
+      ],
+      'one used declaration and a rule with a comment': [
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{/*! comment */content:attr(svg|title)}',
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{/*! comment */content:attr(svg|title)}'
+      ],
+      'default declaration': [
+        '@namespace url(http://www.w3.org/1999/xhtml);.block{color:red}',
+        '@namespace url(http://www.w3.org/1999/xhtml);.block{color:red}'
+      ],
+      'default declaration with a string': [
+        '@namespace "http://www.w3.org/1999/xhtml";.block{color:red}',
+        '@namespace "http://www.w3.org/1999/xhtml";.block{color:red}'
+      ],
+      'default declaration and one unused': [
+        '@namespace url(http://www.w3.org/1999/xhtml);@namespace svg url(http://www.w3.org/2000/svg);.block{color:red}',
+        '@namespace url(http://www.w3.org/1999/xhtml);.block{color:red}'
       ]
     }, { level: { 2: { removeUnusedAtRules: true } } })
   )

@@ -196,6 +196,10 @@ vows.describe('remove unused at rules')
         '@namespace svg url(http://www.w3.org/2000/svg);.block{content:attr(svg|title)}',
         '@namespace svg url(http://www.w3.org/2000/svg);.block{content:attr(svg|title)}'
       ],
+      'one used declaration and a rule with a comment': [
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{/*! comment */content:attr(svg|title)}',
+        '@namespace svg url(http://www.w3.org/2000/svg);.block{/*! comment */content:attr(svg|title)}'
+      ],
       'default declaration': [
         '@namespace url(http://www.w3.org/1999/xhtml);.block{color:red}',
         '@namespace url(http://www.w3.org/1999/xhtml);.block{color:red}'

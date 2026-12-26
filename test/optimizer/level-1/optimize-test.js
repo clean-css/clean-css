@@ -354,6 +354,22 @@ vows.describe('level 1 optimizations')
         ':not(.block1 .block1__block2){color:red}',
         ':not(.block1 .block1__block2){color:red}'
       ],
+      'a quoted parenthesis does not end the selector list': [
+        ':is([title=")"] .item, .list .item){color:red}',
+        ':is([title=")"] .item,.list .item){color:red}'
+      ],
+      'an escaped parenthesis does not end the selector list': [
+        ':where(.icon\\) .label):nth-child( 2n ){color:red}',
+        ':where(.icon\\) .label):nth-child(2n){color:red}'
+      ],
+      'a quoted comma is part of the attribute value': [
+        ':not([title="one, two"] .item){color:red}',
+        ':not([title="one, two"] .item){color:red}'
+      ],
+      'an escaped comma is part of the class name': [
+        ':is(.icon\\, .label, .other){color:red}',
+        ':is(.icon\\, .label,.other){color:red}'
+      ],
       'space in scoped pseudo class': [
         '.container:not(#BorlabsCookieBox .container){max-width:1280px!important}',
         '.container:not(#BorlabsCookieBox .container){max-width:1280px!important}'

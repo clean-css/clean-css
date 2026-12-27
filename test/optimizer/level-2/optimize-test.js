@@ -335,6 +335,38 @@ vows.describe('level 2 optimizer')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('overriding border properties', {
+      'same component twice after a shorthand - style': [
+        'a{border:1px solid red;border-style:dashed;border-style:none}',
+        'a{border:1px red}'
+      ],
+      'same component twice after a shorthand - width': [
+        'a{border:1px solid red;border-width:1px 2px;border-width:3px}',
+        'a{border:3px solid red}'
+      ],
+      'component overriding a side in between - color': [
+        'a{border:1px solid green;border-top:1px dashed red;border-color:#00f}',
+        'a{border:1px solid green;border-top:1px dashed red;border-color:#00f}'
+      ],
+      'component overriding a side in between - style': [
+        'a{border:1px solid green;border-top:1px dashed red;border-style:solid}',
+        'a{border:1px solid green;border-top:1px dashed red;border-style:solid}'
+      ],
+      'same component before and after a side': [
+        'a{border-width:1px;border-top:2px dashed red;border-width:0}',
+        'a{border-top:2px dashed red;border-width:0}'
+      ],
+      'single longhand overriding a side in between': [
+        'a{border:1px solid green;border-top:1px dashed red;border-top-color:#00f}',
+        'a{border:1px solid green;border-top:1px dashed #00f}'
+      ],
+      'component with an unrelated property in between': [
+        'a{border:1px solid green;margin-top:1px;border-color:#00f}',
+        'a{border:1px solid #00f;margin-top:1px}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('variables', {
       'skip processing properties with variable values - border - 1st value': [
         '.one{border:var(--color) solid 1px}',

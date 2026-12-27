@@ -12,6 +12,10 @@ vows.describe('merge non djacent by selector')
         '.one{color:red}.two{font-weight:700}.one{font-weight:400}',
         '.two{font-weight:700}.one{color:red;font-weight:400}'
       ],
+      'merge across an unrelated border-radius': [
+        '.one{border:0}.two{padding:0}.other{border-radius:1px}.one{padding:1px}',
+        '.two{padding:0}.other{border-radius:1px}.one{border:0;padding:1px}'
+      ],
       'specificity #1': [
         '.block{color:red}div{color:#00f}.block{font-weight:400}',
         '.block{color:red;font-weight:400}div{color:#00f}',

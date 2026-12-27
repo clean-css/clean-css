@@ -180,9 +180,17 @@ vows.describe(canReorderSingle)
         assert.isTrue(result);
       }
     },
-    'different properties with same root - border #6': {
+    'border does not reset border-radius': {
       'topic': function () {
         return canReorderSingle(propertiesIn('a{border-radius:3px}')[0], propertiesIn('a{border:0}')[0], {});
+      },
+      'must be true': function (result) {
+        assert.isTrue(result);
+      }
+    },
+    'border-radius resets individual corners': {
+      'topic': function () {
+        return canReorderSingle(propertiesIn('a{border-radius:3px}')[0], propertiesIn('a{border-top-left-radius:2px}')[0], {});
       },
       'must be false': function (result) {
         assert.isFalse(result);

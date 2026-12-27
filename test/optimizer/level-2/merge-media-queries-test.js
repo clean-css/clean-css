@@ -15,6 +15,18 @@ vows.describe('merge media queries')
       'with empty selector': [
         '@media screen{a{color:red}div{}}',
         '@media screen{a{color:red}}'
+      ],
+      'same-name @keyframes are not merged': [
+        '@keyframes a{from{opacity:0}to{opacity:1}}@keyframes a{from{color:red}to{color:blue}}',
+        '@keyframes a{from{opacity:0}to{opacity:1}}@keyframes a{from{color:red}to{color:#00f}}'
+      ],
+      'same-name @keyframes with disjoint keyframes are not merged': [
+        '@keyframes a{from{opacity:0}}@keyframes a{to{opacity:1}}',
+        '@keyframes a{from{opacity:0}}@keyframes a{to{opacity:1}}'
+      ],
+      'same-name vendored @keyframes are not merged': [
+        '@-webkit-keyframes a{from{opacity:0}}@-webkit-keyframes a{to{opacity:1}}',
+        '@-webkit-keyframes a{from{opacity:0}}@-webkit-keyframes a{to{opacity:1}}'
       ]
     }, { level: 2 })
   )

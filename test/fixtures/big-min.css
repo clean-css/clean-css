@@ -521,7 +521,8 @@ input[disabled=disabled]{background:#eef1f5}
 .entete_abonnes{padding-top:8px;padding-bottom:9px;border-top:3px solid #ffd500;border-bottom:1px solid #e9edf0}
 .entete_abonnes_bg{padding:4px 16px 2px;background:#ffd500}
 .rnd5{-webkit-border-radius:5px;-moz-border-radius:5px;-ms-border-radius:5px;-o-border-radius:5px;border-radius:5px}
-.rnd4{-webkit-border-radius:4px;-moz-border-radius:4px;-ms-border-radius:4px;-o-border-radius:4px;border-radius:4px}
+#header_utilisateur .recherche p,.rnd4{-webkit-border-radius:4px;-moz-border-radius:4px}
+.rnd4{-ms-border-radius:4px;-o-border-radius:4px;border-radius:4px}
 .conteneur_autocompletion>ul{position:absolute;top:-4px!important;max-height:160px;overflow:auto;padding:16px 8px 8px;border:solid #8b9299;border-width:0 1px 1px;background:#f8f9fb;-webkit-box-shadow:0 4px 8px -3px #444;-moz-box-shadow:0 4px 8px -3px #444;-o-box-shadow:0 4px 8px -3px #444;-ms-box-shadow:0 4px 8px -3px #444;box-shadow:0 4px 8px -3px #444;-webkit-border-bottom-right-radius:4px;-webkit-border-bottom-left-radius:4px;-moz-border-radius-bottomright:4px;-moz-border-radius-bottomleft:4px;border-bottom-right-radius:4px;border-bottom-left-radius:4px}
 .img_ico{display:block;margin:0}
 .liste_img_lien .img_ico{float:left;width:92px;height:61px}
@@ -786,7 +787,7 @@ img[height="97"]+.ico29x29{bottom:6%;left:3.5%}
 #header .logo_lm95x16,#header .logo_lm_abo95x16{float:left;margin:7px 16px 0 0}
 #header_utilisateur{height:34px;border-bottom:1px solid #d2d6db;background:#fff}
 #header_utilisateur .recherche{margin-top:5px;padding:0;float:left}
-#header_utilisateur .recherche p{width:195px;margin:0;padding:2px 5px;background-color:#f8f9fb;border:1px solid #d2d6db;-webkit-border-radius:4px;-moz-border-radius:4px;border-radius:4px;overflow:hidden}
+#header_utilisateur .recherche p{width:195px;margin:0;padding:2px 5px;background-color:#f8f9fb;border:1px solid #d2d6db;border-radius:4px;overflow:hidden}
 #header_utilisateur .recherche input[type=search]{border:none;background:0 0;width:165px;float:left;-webkit-box-sizing:border-box}
 #header_utilisateur .loupe{width:15px;height:15px;margin:0 0 0 5px;border:none;background:url('/medias/web/img/sprites/icos_petites.png') -17px -173px no-repeat;text-indent:-9999px;font-size:0;color:#f8f9fb;float:right}
 #header_utilisateur .sociaux{float:left;margin:7px 20px 0;color:#747b83;font-weight:700;font-size:12px}
@@ -2272,7 +2273,6 @@ body.init-bar-is-closed #bar-liberation{height:15px}
 #bar-liberation .content .login h3{font-family:Verdana,sans-serif;font-weight:400;font-size:12px;padding:12px 10px 0}
 #page-paywall .content .arguments .arg .price,#page-paywall .content .arguments .arg h4,#page-paywall .content .video h5,.site-liberation h1,.site-liberation h2,.site-liberation h3,.site-liberation h4{font-family:Georgia,"Times New Roman",Times,serif}
 #bar-liberation .content .login a.subscribe{position:absolute;display:block;top:10px;right:230px;padding:3px 10px;border-radius:5px;-moz-border-radius:5px;-webkit-border-radius:5px 5px 5px 5px}
-#page-404 form,#page-paywall .content .form-login form p input[type=password]:focus,#page-paywall .content .form-login form p input[type=text]:focus{border:1px solid}
 #bar-liberation .content .login a.subscribe:hover{text-decoration:none;background-color:#3c3c3c}
 #bar-liberation .content .login span{position:absolute;display:block;top:13px;right:205px}
 #bar-liberation .content .login a.connect{position:absolute;display:block;top:13px;right:120px;font-weight:700}
@@ -2310,7 +2310,7 @@ body.init-bar-is-closed #bar-liberation{height:15px}
 #page-404 .error h2{font-weight:400;font-size:22px;font-style:italic;line-height:30px}
 #page-404 .error h2 span{display:block;font-size:47px;font-weight:700}
 #page-404 .text{padding-top:5px}
-#page-404 form{display:block;margin:21px 0 0 140px;width:298px;height:22px}
+#page-404 form{display:block;margin:21px 0 0 140px;width:298px;height:22px;border:1px solid}
 #page-404 form input[type=text]{border:0;height:22px;width:250px;padding:0 5px}
 #page-404 form input[type=submit]{background:url('http://s0.libe.com/libe/img/common/_sprites_header/header.png?df8de01457fa') 0 -32px no-repeat;display:block;float:right;width:29px;height:22px;border:0}
 #page-mailfriend{font-family:Verdana,sans-serif;font-size:11px}
@@ -2348,6 +2348,7 @@ body.access-ess #page-paywall .content .arguments .arg{float:none;margin:auto}
 #page-paywall .content .form-login form p{float:left;width:200px;margin-bottom:0}
 #page-paywall .content .form-login form p label{display:block;height:20px}
 #page-paywall .content .form-login form p input[type=password],#page-paywall .content .form-login form p input[type=text]{border:1px solid;padding:0 10px 4px;width:160px;height:19px}
+#page-paywall .content .form-login form p input[type=password]:focus,#page-paywall .content .form-login form p input[type=text]:focus{border:1px solid}
 #page-paywall .content .form-login form .btn-basic{margin-top:20px;float:right}
 .site-liberation{font-size:12px;color:#222}
 .site-liberation h1,.site-liberation h2{font-size:26px}

@@ -8,6 +8,10 @@ vows.describe('remove duplicates')
         '.block-1{color:red;display:block}.block-2{margin:13px}.block-1{color:#fff;margin:2px}',
         '.block-2{margin:13px}.block-1{display:block;color:#fff;margin:2px}'
       ],
+      'repeated pseudo class selector in one rule': [
+        '.block:nth-child(1),.block:nth-child(1){color:red}',
+        '.block:first-child{color:red}'
+      ],
       'multiple selectors': [
         'a{padding:10px;margin:0;color:red}.one{color:red}a,p{color:red;padding:0}',
         'a{margin:0}.one{color:red}a,p{color:red;padding:0}'
@@ -113,6 +117,22 @@ vows.describe('remove duplicates')
         '.block1{border:3px solid}.block1,.block2{border-color:red}'
       ]
     }, { level: 2 })
+  )
+  .addBatch(
+    optimizerContext('level 2 on but tidying selectors off', {
+      'repeated selector in one rule': [
+        '.block,.block{color:red}',
+        '.block,.block{color:red}'
+      ],
+      'repeated selectors in one rule': [
+        '.one,.two,.one,.two{color:red}',
+        '.one,.one,.two,.two{color:red}'
+      ],
+      'repeated selector overridden by a later rule': [
+        '.one,.one{color:red;margin:0}.two{padding:0}.one{color:#fff}',
+        '.one,.one{margin:0}.two{padding:0}.one{color:#fff}'
+      ]
+    }, { level: { 1: { tidySelectors: false }, 2: {} } })
   )
   .addBatch(
     optimizerContext('level 2 on and restructuring on', {

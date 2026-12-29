@@ -2534,6 +2534,46 @@ vows.describe('integration tests')
     }, { level: 2 })
   )
   .addBatch(
+    optimizerContext('at-rule names in other letter case', {
+      '@media': [
+        '@Media screen{a{color:red}b{color:#00f}}c{color:red}',
+        '@Media screen{a{color:red}b{color:#00f}}c{color:red}'
+      ],
+      '@supports with nested @media': [
+        '@SUPPORTS (display:grid){@Media print{a{color:red}}}b{color:red}',
+        '@SUPPORTS (display:grid){@Media print{a{color:red}}}b{color:red}'
+      ],
+      '@container': [
+        '@Container (min-width:1px){a{color:red}}b{color:red}',
+        '@Container (min-width:1px){a{color:red}}b{color:red}'
+      ],
+      '@layer block': [
+        '@Layer base{a{color:red}}b{color:red}',
+        '@Layer base{a{color:red}}b{color:red}'
+      ],
+      '@layer statement': [
+        '@LAYER base , theme;a{color:red}',
+        '@LAYER base,theme;a{color:red}'
+      ],
+      '@keyframes with quoted name': [
+        '@KeyFrames "test"{from{top:0}to{top:1px}}a{color:red}',
+        '@KeyFrames test{from{top:0}to{top:1px}}a{color:red}'
+      ],
+      '@keyframes with same declarations': [
+        '@KEYFRAMES test{from{top:0;left:0}50%{top:1px}to{top:0;left:0}}',
+        '@KEYFRAMES test{from,to{top:0;left:0}50%{top:1px}}'
+      ],
+      'vendor prefixed @keyframes': [
+        '@-WEBKIT-KEYFRAMES test{from{top:0}to{top:1px}}a{color:red}',
+        '@-WEBKIT-KEYFRAMES test{from{top:0}to{top:1px}}a{color:red}'
+      ],
+      '@page with page-margin box': [
+        '@Page :first{margin:10px;@Top-Center{content:"Page One"}padding:5px}',
+        '@Page :first{margin:10px;@Top-Center{content:"Page One"}padding:5px}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('background size', {
       'with background-position': [
         'a{background:url(top.jpg) 50% 0/auto 25% no-repeat}',

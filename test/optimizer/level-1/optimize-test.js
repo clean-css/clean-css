@@ -54,6 +54,14 @@ vows.describe('level 1 optimizations')
         '.block:nth-child(1){color:red}',
         '.block:first-child{color:red}'
       ],
+      'pseudo classes - repeated nth-child(1)': [
+        '.block:nth-child(1),.block:nth-child(1){color:red}',
+        '.block:first-child{color:red}'
+      ],
+      'pseudo classes - first-child and nth-child(1)': [
+        '.block:first-child,.block:nth-child(1){color:red}',
+        '.block:first-child{color:red}'
+      ],
       'pseudo classes - nth-of-type(1) to first-of-type': [
         '.block:nth-of-type(1){color:red}',
         '.block:first-of-type{color:red}'

@@ -391,6 +391,42 @@ vows.describe('level 2 optimizer')
     }, { level: { 1: { removeEmpty: false }, 2: { removeEmpty: false } } })
   )
   .addBatch(
+    optimizerContext('custom identifiers', {
+      'dashed animation name': [
+        '.block{animation:--fade 2s}',
+        '.block{animation:2s --fade}'
+      ],
+      'dashed animation name in a list': [
+        '.block{animation:fade 2s,--spin 3s}',
+        '.block{animation:2s fade,3s --spin}'
+      ],
+      'non-ASCII animation name': [
+        '.block{animation:pálido 2s}',
+        '.block{animation:2s pálido}'
+      ],
+      'escaped animation name': [
+        '.block{animation:a\\+b 2s}',
+        '.block{animation:2s a\\+b}'
+      ],
+      'animation name overridden with a dashed one': [
+        '.block{animation:fade 2s;animation-name:--spin}',
+        '.block{animation:2s --spin}'
+      ],
+      'non-ASCII font family': [
+        '.block{font:12px 微软雅黑}',
+        '.block{font:12px 微软雅黑}'
+      ],
+      'escaped font family': [
+        '.block{font:12px/2 My\\+Font}',
+        '.block{font:12px/2 My\\+Font}'
+      ],
+      'dashed list style': [
+        '.block{list-style:--thumbs inside}',
+        '.block{list-style:--thumbs inside}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('skipping properties', {
       'merging': [
         '.block{background:url(test.png);background-repeat:repeat-y;font:16px serif;font-weight:700;margin:10px;margin-top:12px}',

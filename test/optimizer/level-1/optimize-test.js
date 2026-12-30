@@ -1561,6 +1561,22 @@ vows.describe('level 1 optimizations')
     }, { level: { 1: { cleanupCharsets: false } } })
   )
   .addBatch(
+    optimizerContext('statement at-rules with a block', {
+      '@charset with a block does not crash': [
+        '@charset "utf-8"{font-family:X}',
+        '@charset "utf-8"{font-family:X}'
+      ],
+      '@import with a block does not crash': [
+        '@import x{color:red}b{color:blue}',
+        '@import x{color:red}b{color:#00f}'
+      ],
+      '@charset with an empty block does not crash': [
+        '@charset {',
+        ''
+      ]
+    }, { level: 1 })
+  )
+  .addBatch(
     optimizerContext('URL normalization off', {
       'stays as it is': [
         '.block{background:URL(image.png)}',

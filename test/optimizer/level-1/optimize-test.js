@@ -1238,6 +1238,42 @@ vows.describe('level 1 optimizations')
         '.block{width:clamp(0rem, 2.5vw, 2rem)}',
         '.block{width:clamp(0rem,2.5vw,2rem)}'
       ],
+      'zero inside round function': [
+        '.block{width:round(up, 0px + 7px, 5px)}',
+        '.block{width:round(up,0px + 7px,5px)}'
+      ],
+      'zero inside mod function': [
+        '.block{width:mod(7px, 0px + 5px)}',
+        '.block{width:mod(7px,0px + 5px)}'
+      ],
+      'zero inside rem function': [
+        '.block{width:rem(7px, 0px + 5px)}',
+        '.block{width:rem(7px,0px + 5px)}'
+      ],
+      'zero inside abs function': [
+        '.block{width:abs(0px - 7px)}',
+        '.block{width:abs(0px - 7px)}'
+      ],
+      'zero inside sign function': [
+        '.block{opacity:sign(0px + 1px)}',
+        '.block{opacity:sign(0px + 1px)}'
+      ],
+      'zero inside hypot function': [
+        '.block{width:hypot(0px, 7px)}',
+        '.block{width:hypot(0px,7px)}'
+      ],
+      'zero inside atan2 function': [
+        '.block{transform:rotate(atan2(0px, 7px))}',
+        '.block{transform:rotate(atan2(0px,7px))}'
+      ],
+      'zero inside calc-size function': [
+        '.block{width:calc-size(auto, size + 0px)}',
+        '.block{width:calc-size(auto,size + 0px)}'
+      ],
+      'zero next to a math function': [
+        '.block{margin:round(up, 0px + 7px, 5px) 0px}',
+        '.block{margin:round(up,0px + 7px,5px) 0}'
+      ],
       'zero percentage inside color-mix': [
         '.block{background:color-mix(in srgb,red 0%,blue)}',
         '.block{background:color-mix(in srgb,red 0%,#00f)}'

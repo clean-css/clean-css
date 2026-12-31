@@ -43,7 +43,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 2, undefined]]], ['property-value', 'red', [[1, 8, undefined]]]],
             'color:red',
             [['rule-scope', 'a', [[1, 0, undefined]]]],
-            true
+            true,
+            false
           ]
         ]);
       }
@@ -61,7 +62,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 2, undefined]]], ['property-value', 'red!important', [[1, 8, undefined]]]],
             'color:red!important',
             [['rule-scope', 'a', [[1, 0, undefined]]]],
-            true
+            true,
+            false
           ]
         ]);
       }
@@ -79,7 +81,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 10, undefined]]], ['property-value', 'red', [[1, 16, undefined]]]],
             'color:red',
             [['rule-scope', '#one span', [[1, 0, undefined]]]],
-            true
+            true,
+            false
           ]
         ]);
       }
@@ -97,7 +100,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', '--color', [[1, 10, undefined]]], ['property-value', 'red', [[1, 18, undefined]]]],
             '--color:red',
             [['rule-scope', '#one span', [[1, 0, undefined]]]],
-            true
+            true,
+            false
           ]
         ]);
       }
@@ -118,7 +122,8 @@ vows.describe(extractProperties)
               ],
               '--color:{color:red;display:block}',
               [['rule-scope', '#one span', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
       }
@@ -136,6 +141,7 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 5, undefined]]], ['property-value', 'red', [[1, 11, undefined]]]],
             'color:red',
             [['rule-scope', '.one', [[1, 0, undefined]]]],
+            false,
             false
           ]
         ]);
@@ -154,7 +160,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 2, undefined]]], ['property-value', 'red', [[1, 8, undefined]]]],
             'color:red',
             [['rule-scope', 'a', [[1, 0, undefined]]]],
-            true
+            true,
+            false
           ],
           [
             'display',
@@ -163,7 +170,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'display', [[1, 12, undefined]]], ['property-value', 'block', [[1, 20, undefined]]]],
             'display:block',
             [['rule-scope', 'a', [[1, 0, undefined]]]],
-            true
+            true,
+            false
           ]
         ]);
       }
@@ -181,7 +189,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 9, undefined]]], ['property-value', 'red', [[1, 15, undefined]]]],
             'color:red',
             [['rule-scope', 'a', [[1, 7, undefined]]]],
-            true
+            true,
+            false
           ],
           [
             'display',
@@ -190,7 +199,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'display', [[1, 19, undefined]]], ['property-value', 'block', [[1, 27, undefined]]]],
             'display:block',
             [['rule-scope', 'a', [[1, 7, undefined]]]],
-            true
+            true,
+            false
           ],
           [
             'color',
@@ -199,7 +209,8 @@ vows.describe(extractProperties)
             ['property', ['property-name', 'color', [[1, 35, undefined]]], ['property-value', 'red', [[1, 41, undefined]]]],
             'color:red',
             [['rule-scope', 'p', [[1, 33, undefined]]]],
-            true
+            true,
+            false
           ]
         ]);
       }
@@ -220,7 +231,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', '-moz-transform', [[1, 2, undefined]]], ['property-value', 'none', [[1, 17, undefined]]]],
               '-moz-transform:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -238,7 +250,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'list-style', [[1, 2, undefined]]], ['property-value', 'none', [[1, 13, undefined]]]],
               'list-style:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -256,7 +269,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'border-top-left-radius', [[1, 2, undefined]]], ['property-value', 'none', [[1, 25, undefined]]]],
               'border-top-left-radius:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -274,7 +288,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', '-webkit-border-top-left-radius', [[1, 2, undefined]]], ['property-value', 'none', [[1, 33, undefined]]]],
               '-webkit-border-top-left-radius:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -292,7 +307,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'border-image-width', [[1, 2, undefined]]], ['property-value', '2px', [[1, 21, undefined]]]],
               'border-image-width:2px',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -310,7 +326,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'border-color', [[1, 2, undefined]]], ['property-value', 'red', [[1, 15, undefined]]]],
               'border-color:red',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -328,7 +345,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'border-top-style', [[1, 2, undefined]]], ['property-value', 'none', [[1, 19, undefined]]]],
               'border-top-style:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -346,7 +364,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'border-top', [[1, 2, undefined]]], ['property-value', 'none', [[1, 13, undefined]]]],
               'border-top:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -364,7 +383,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'border-collapse', [[1, 2, undefined]]], ['property-value', 'collapse', [[1, 18, undefined]]]],
               'border-collapse:collapse',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }
@@ -382,7 +402,8 @@ vows.describe(extractProperties)
               ['property', ['property-name', 'text-shadow', [[1, 2, undefined]]], ['property-value', 'none', [[1, 14, undefined]]]],
               'text-shadow:none',
               [['rule-scope', 'a', [[1, 0, undefined]]]],
-              true
+              true,
+              false
             ]
           ]);
         }

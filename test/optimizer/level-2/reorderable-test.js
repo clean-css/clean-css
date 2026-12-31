@@ -445,6 +445,14 @@ vows.describe(canReorderSingle)
       'must be false': function (result) {
         assert.isFalse(result);
       }
+    },
+    'custom properties named like flex ones': {
+      'topic': function () {
+        return canReorderSingle(propertiesIn('a{--flex-gap:1px}')[0], propertiesIn('a{--justify:center}')[0], {});
+      },
+      'must be false': function (result) {
+        assert.isFalse(result);
+      }
     }
   })
   .export(module);

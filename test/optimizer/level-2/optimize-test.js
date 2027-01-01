@@ -119,6 +119,46 @@ vows.describe('level 2 optimizer')
     }, { compatibility: '+colors.hexAlpha', level: 2 })
   )
   .addBatch(
+    optimizerContext('border width overrides', {
+      'resets an omitted width to medium': [
+        'a{border:1px;border:red}',
+        'a{border:red}'
+      ],
+      'accepts an explicit width keyword at the same priority': [
+        'a{border:1px!important;border:thin solid red!important}',
+        'a{border:thin solid red!important}'
+      ],
+      'keeps the overriding border after a logical property': [
+        'a{border:solid;border-block-start-color:blue;border:1px;border:solid red}',
+        'a{border-block-start-color:blue;border:solid red}'
+      ],
+      'keeps a more important border': [
+        'a{border:1px!important;border:red}',
+        'a{border:1px!important}'
+      ],
+      'keeps the fallback before a modern color': [
+        'a{border:1px solid red;border:solid oklch(70% .1 200)}',
+        'a{border:1px solid red;border:solid oklch(70% .1 200)}'
+      ],
+      'keeps the fallback before a mixed-case CSS-wide keyword': [
+        'a{border:1px solid red;border:Revert}',
+        'a{border:1px solid red;border:Revert}'
+      ],
+      'does not treat auto as a border style': [
+        'a{border:1px;border:auto}',
+        'a{border:1px;border:auto}'
+      ],
+      'keeps a fallback before an unknown color name': [
+        'a{border:1px;border:unknown}',
+        'a{border:1px;border:unknown}'
+      ],
+      'allows an rgba color when supported': [
+        'a{border:1px solid red;border:solid rgba(0,0,0,.5)}',
+        'a{border:solid rgba(0,0,0,.5)}'
+      ]
+    }, { level: 2 })
+  )
+  .addBatch(
     optimizerContext('space separated colors', {
       'keeps hsl colors': [
         '.block{border:1px solid hsl(0deg 0% 85%)}',
@@ -244,6 +284,10 @@ vows.describe('level 2 optimizer')
   )
   .addBatch(
     optimizerContext('in ie8 compatibility mode', {
+      'keeps a border fallback before an rgba color': [
+        'a{border:1px solid red;border:solid rgba(0,0,0,.5)}',
+        'a{border:1px solid red;border:solid rgba(0,0,0,.5)}'
+      ],
       'backslash hacks': [
         '.block{color:red\\9;color:#0f0\\0}',
         '.block{color:red\\9;color:#0f0\\0}'
